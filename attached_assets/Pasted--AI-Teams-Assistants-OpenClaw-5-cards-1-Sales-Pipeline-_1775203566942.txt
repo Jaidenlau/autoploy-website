@@ -1,0 +1,90 @@
+🏷 AI Teams & Assistants (OpenClaw) — 5 cards
+
+1. Sales Pipeline Autopilot — Consulting Firm, California
+
+Built 2 AI agents: one hunts for new clients (prospecting, proposals, outreach), the other scans job boards and auto-applies with custom resumes and cover letters. Runs 24/7 on a Mac Mini.
+
+
+2. AI Chief of Staff + Sales Engine — Video Production Company, Los Angeles
+
+2-agent system: a Chief of Staff that manages calendar, email triage, and daily briefings — plus a Sales Engine that scrapes industry news, finds enterprise decision-makers, and generates personalized outreach in the founder's voice.
+
+
+3. Business Executive Assistant — Digital Marketing Agency
+
+Full done-for-you AI team: email management, client communication, CRM updates, and daily progress reports — all running autonomously via Discord.
+
+
+4. BizDev Setter Agent — AI Integration Agency, Montreal
+
+AI agent that qualifies inbound leads via SMS and email, books discovery calls on Google Calendar, and syncs everything to CRM. Built with Twilio + Facebook Ads webhook integration.
+
+
+5. Research & Data Enrichment Agent — ERC Claims Firm
+
+AI agent that scrapes business databases, enriches lead data (revenue, employee count, contact info), and outputs clean spreadsheets — replacing 3 hours of daily manual research.
+
+
+
+🔄 AI Workflow Automations (n8n) — 2 cards
+
+1. Lead-to-Close Automation — Real Estate, Vancouver
+
+Facebook Ads → instant lead capture → AI qualifies → auto-email + SMS follow-up → books appointment on calendar → logs to CRM. Zero manual touch from ad click to booked call.
+
+
+2. Multi-Platform Content Pipeline — Small Business, Hong Kong
+
+One input → AI generates social posts, email newsletters, and blog drafts across 4 platforms. Scheduled posting, performance tracking, weekly summary reports.
+
+
+
+📞 24/7 AI Receptionist — 2 cards
+
+1. After-Hours Call Handling — Chiropractic Clinic
+
+AI receptionist answers every call, books appointments, sends reminders, and handles rescheduling — even at 2AM. No more lost patients from missed calls.
+
+
+2. Restaurant Booking Agent — Hospitality
+
+AI phone agent handles reservation calls, confirms availability, sends confirmation texts, and updates the booking system — freeing up front-of-house staff.
+
+
+
+🧠 RAG Knowledge Systems — 2 cards
+
+1. Internal Policy Bot — Customer Service Department, Taiwan
+
+AI trained on 200+ company docs — employees ask questions in plain language, get instant accurate answers. Cut internal support tickets by 60%.
+
+
+2. Product Knowledge Base — E-commerce Business, UK
+
+AI assistant that knows every product spec, shipping policy, and FAQ. Handles 80% of customer questions before they reach a human.
+
+
+
+💬 AI Customer Concierge — 2 cards
+
+1. WhatsApp Business Concierge — Service Business
+
+AI handles inbound WhatsApp messages, answers FAQs, qualifies leads, and routes hot prospects to the sales team with full context summaries.
+
+
+2. Multi-Channel Support Bot — Digital Agency
+
+Single AI handles customer inquiries across email, WhatsApp, and Telegram. Knows client history, escalates complex issues, resolves simple ones instantly.
+
+
+
+🛠 Custom AI Solutions — 2 cards
+
+1. Google Ads Campaign Generator — Marketing Consultant
+
+Voice memo in → AI transcribes, analyzes the business, and generates complete Google Ads campaigns (keywords, copy, budgets, targeting). From idea to campaign in 10 minutes.
+
+
+2. Competitor Intelligence Dashboard — Agency Owner
+
+AI scrapes competitor websites, social media, and review sites daily. Generates weekly reports on pricing changes, new services, and market shifts.

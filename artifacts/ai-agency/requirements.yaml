@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For premium, smooth page transitions and scroll animations critical to the Linear/Vercel aesthetic"
+  "react-hook-form": "For robust contact form state management"
+  "@hookform/resolvers": "For Zod integration with the contact form"
+  "zod": "For contact form validation schema"
+  "clsx": "For merging tailwind classes"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images: []
+
+notes:
+  - Frontend-only application, no backend API calls needed.
+  - Form submissions are simulated with a delay and success state.
+  - All visual assets are created using pure CSS (gradients, glassmorphism, noise).

@@ -1,0 +1,1 @@
+- [i18n setup](i18n-setup.md) — EN/ZH auto-detection via navigator.language; localStorage key autoploy_lang; use prefix/suffix keys for styled headline spans

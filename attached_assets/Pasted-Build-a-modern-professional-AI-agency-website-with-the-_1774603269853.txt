@@ -1,0 +1,35 @@
+Build a modern, professional AI agency website with the following specs:
+
+An AI solutions agency that helps businesses automate, build, and scale with AI.
+
+TECH: HTML/CSS/JS (or Next.js if you prefer). Dark theme with accent color (electric blue or green). Clean, minimal, professional. Mobile responsive.
+
+PAGES & NAVIGATION (top menu bar - hover over each one, can see the sub stuff for each of the paghes):
+1. HOME — Hero section with tagline - “ We simplify and automate your business using AI, ( or something better with benefits related lines only to envision the vision for the customer/website viewer)  "Book a FREE discovery Call" ( like on how we can provide value for them) CTA, quick overview of services with icons, testimonials section, "How it works" 3-step process with testimonials from trustpiliot 
+2. SERVICES — Cards for each service - menu bar hover over, can see all these
+   - AI Personal Assistants (OpenClaw/Claude setup — email, calendar, messaging automation)
+   - AI-Powered Development (Claude Code — build apps, tools, dashboards fast)
+   - Websites for Local Business (modern sites for restaurants, trainers, salons with AI chat)
+   - RAG Knowledge Systems (custom AI that knows your business docs, SOPs, data)
+   - Workflow Automation (n8n — connect CRM, email, sheets, WhatsApp, no code)
+   - AI Call Centers (Retell AI — 24/7 phone agents for bookings, support, customer service)
+   - AI Maintenance & Support (ongoing optimization, troubleshooting, updates)
+   Each card: icon, title, 2-3 sentence description, "Learn More" link to dedicated sub-page
+3. HOW IT WORKS — Step by step: Discovery Call → Custom Build → Launch & Support
+4. PRICING — custom quoting ( flexible pricing) - need to message us on whatsapp/ book a free discover call - to get a quoting in 5-10 minutes
+5. ABOUT — Our story, team, mission ("making AI accessible to every business")
+6. CASE STUDIES — Placeholder cards for 3-4 client success stories
+7. CONTACT — Calendly embed or booking form, WhatsApp link, email
+
+DESIGN NOTES:
+- Sticky nav bar
+- Smooth scroll
+- Subtle animations on scroll (fade in)
+- Footer with social links, quick nav, contact info
+- "Book a Free Call" floating CTA button
+- Professional stock-style placeholder images (use gradients or abstract AI visuals)
+- SEO meta tags on every page
+
+Make it look like a $10K agency website, not a template. Think clean like Linear or Vercel's site.
+
+

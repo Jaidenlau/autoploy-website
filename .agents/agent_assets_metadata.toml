@@ -1,0 +1,134 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "LqQjDciGx7UjQJBKxRGi4"
+uri = "file://attached_assets/stock_images/ty_chen_headshot_1.jpg"
+type = "image"
+title = "young professional Asian man headshot portrait business casual clean background"
+
+[[outputs]]
+id = "bObkOrCBIBeYLoIn35w1Z"
+uri = "file://attached_assets/stock_images/ty_chen_headshot_2.jpg"
+type = "image"
+title = "young professional Asian man headshot portrait business casual clean background"
+
+[[outputs]]
+id = "pAnT0RaTNxL71ZQcp7EtO"
+uri = "file://attached_assets/stock_images/jaiden_lau_headshot_1.jpg"
+type = "image"
+title = "young professional Asian man portrait modern office casual"
+
+[[outputs]]
+id = "S6sJ5prmW2UU7N3R-sX8-"
+uri = "file://attached_assets/stock_images/jaiden_lau_headshot_2.jpg"
+type = "image"
+title = "young professional Asian man portrait modern office casual"
+
+[[outputs]]
+id = "vg1O_-xgJ0PeujpoKWxJs"
+uri = "file://attached_assets/stock_images/team_member_female_1.jpg"
+type = "image"
+title = "professional woman software developer portrait headshot modern"
+
+[[outputs]]
+id = "eF-ga9SHHoMIchTvK0Jbe"
+uri = "file://attached_assets/stock_images/team_member_male_1.jpg"
+type = "image"
+title = "professional man developer engineer portrait headshot modern"
+
+[[outputs]]
+id = "RVPLRkyGoQzFy_dsv8Ch5"
+uri = "file://attached_assets/stock_images/team_member_female_2.jpg"
+type = "image"
+title = "professional woman business consultant portrait headshot"
+
+[[outputs]]
+id = "tOMn6GHEhEy5NdX3Zb7zG"
+uri = "file://attached_assets/stock_images/team_member_male_2.jpg"
+type = "image"
+title = "professional man marketing strategist portrait headshot modern"
+
+[[outputs]]
+id = "xtes8S--tGleT4Ek4dDU_"
+uri = "file://attached_assets/stock_images/jaiden_lau_v2_1.jpg"
+type = "image"
+title = "young professional Asian man smiling headshot clean background business portrait"
+
+[[outputs]]
+id = "3Z9NpsAgyvLRA0CqP-8H1"
+uri = "file://attached_assets/stock_images/jaiden_lau_v2_2.jpg"
+type = "image"
+title = "young professional Asian man smiling headshot clean background business portrait"
+
+[[outputs]]
+id = "zqgs-wG4CmV7580pOG5iw"
+uri = "file://attached_assets/stock_images/jaiden_lau_v2_3.jpg"
+type = "image"
+title = "young professional Asian man smiling headshot clean background business portrait"
+
+[[outputs]]
+id = "MeZT4_ig45jtGxsjXu3Lr"
+uri = "file://attached_assets/stock_images/team_sarah_1.jpg"
+type = "image"
+title = "young woman engineer smiling at camera bright office"
+
+[[outputs]]
+id = "XX2zEfMKaCNnzxH-SAn-m"
+uri = "file://attached_assets/stock_images/team_sarah_2.jpg"
+type = "image"
+title = "young woman engineer smiling at camera bright office"
+
+[[outputs]]
+id = "9Q3w8AmHXzUr5pn_oXChT"
+uri = "file://attached_assets/stock_images/team_james_1.jpg"
+type = "image"
+title = "bearded man developer smiling professional headshot"
+
+[[outputs]]
+id = "qNsGssCj5q1aFVE0Z147B"
+uri = "file://attached_assets/stock_images/team_james_2.jpg"
+type = "image"
+title = "bearded man developer smiling professional headshot"
+
+[[outputs]]
+id = "V-kPJ71KTOGBODJK0BQrS"
+uri = "file://attached_assets/stock_images/team_priya_1.jpg"
+type = "image"
+title = "Indian woman business professional smiling portrait"
+
+[[outputs]]
+id = "xvujMDbbLTfxEhziUHTip"
+uri = "file://attached_assets/stock_images/team_priya_2.jpg"
+type = "image"
+title = "Indian woman business professional smiling portrait"
+
+[[outputs]]
+id = "j3aI0s8iaC4yxqrw-CQlL"
+uri = "file://attached_assets/stock_images/team_marcus_1.jpg"
+type = "image"
+title = "young man tech startup founder casual portrait"
+
+[[outputs]]
+id = "4Ko8KIDLedcDdEZ40x3r_"
+uri = "file://attached_assets/stock_images/team_marcus_2.jpg"
+type = "image"
+title = "young man tech startup founder casual portrait"
+
+[[outputs]]
+id = "2Rv-zXopq-4A3cQobeQuT"
+uri = "file://attached_assets/stock_images/jaiden_final_1.jpg"
+type = "image"
+title = "young Asian man glasses modern office smiling portrait headshot"
+
+[[outputs]]
+id = "KsEJDE55PfeknTaFr1dc6"
+uri = "file://attached_assets/stock_images/jaiden_final_2.jpg"
+type = "image"
+title = "young Asian man glasses modern office smiling portrait headshot"
+
+[[outputs]]
+id = "FnUDKS8BVacluCIDr3hCx"
+uri = "file://attached_assets/stock_images/jaiden_final_3.jpg"
+type = "image"
+title = "young Asian man glasses modern office smiling portrait headshot"

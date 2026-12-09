@@ -1,0 +1,47 @@
+Got it — here are the SEO meta titles + descriptions for every page:
+
+
+Homepage
+
+• Title: Autoploy | Custom AI Agents & Automation For Your Business
+• Description: We build AI teams that handle your calls, leads, emails, and operations 24/7. No monthly fees. You own everything. Book a free discovery call today.
+Services
+
+• Title: AI Services | Agents, Automation, Voice & Custom Solutions — Autoploy
+• Description: From AI assistants to workflow automation and 24/7 voice agents — we build custom AI systems that run your business while you sleep. One-time setup, no subscriptions.
+AI Teams & Assistants
+
+• Title: Custom AI Teams & Assistants | Built On Your Own Servers — Autoploy
+• Description: Get a full AI team that manages your emails, follow-ups, CRM, and daily operations — running 24/7 on your own hardware. No vendor lock-in, no monthly fees.
+AI Workflow Automations (n8n)
+
+• Title: AI Workflow Automation | n8n Experts — Autoploy
+• Description: Automate lead follow-ups, data entry, email sequences, and internal workflows with custom n8n automations. Built once, runs forever.
+24/7 AI Receptionist
+
+• Title: 24/7 AI Receptionist | Never Miss A Call Again — Autoploy
+• Description: AI phone agents that answer calls, book appointments, qualify leads, and follow up — even at 2AM. No hold music, no missed revenue.
+RAG Knowledge Systems
+
+• Title: AI Knowledge Base Systems | Instant Answers From Your Docs — Autoploy
+• Description: We build AI systems trained on your company docs so your team gets instant, accurate answers. Cut internal support tickets and training time.
+AI Customer Concierge
+
+• Title: AI Customer Concierge | WhatsApp, Email & Chat Support — Autoploy
+• Description: AI that handles customer inquiries across WhatsApp, email, and chat. Knows your products, resolves issues, routes hot leads to your team.
+Custom AI Solutions
+
+• Title: Custom AI Solutions For Business | Built To Your Specs — Autoploy
+• Description: Need something specific? We build custom AI tools — competitor trackers, campaign generators, data pipelines — tailored to exactly how your business works.
+Case Studies
+
+• Title: AI Automation Case Studies | Real Results — Autoploy
+• Description: See how we've helped businesses automate sales, customer support, lead gen, and operations with custom AI agents and workflows.
+Book a Call
+
+• Title: Book A Free Discovery Call | Autoploy
+• Description: Tell us your biggest business headache. We'll show you exactly how AI can fix it. 15-30 minute call. No pressure, no jargon.
+Blog (future)
+
+• Title: AI Automation Blog | Tips, Guides & Case Studies — Autoploy
+• Description: Practical AI automation guides for business owners. No hype, no jargon — just what works and how to set it up.

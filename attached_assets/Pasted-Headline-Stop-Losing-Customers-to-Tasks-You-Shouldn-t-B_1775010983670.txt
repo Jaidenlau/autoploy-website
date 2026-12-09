@@ -1,0 +1,164 @@
+Headline: "Stop Losing Customers to Tasks You Shouldn't Be Doing"
+
+Subheadline (gray): "You didn't start your business to spend 4 hours a day on emails, follow-ups, and data entry. We build AI-powered systems that handle it all — so you can focus on closing deals and growing revenue."
+
+CTA Button: "Get a Free Automation Audit" (links to Calendly)
+
+Below CTA, small gray text: "15-minute call. We'll find at least 3 tasks you're doing manually that AI can handle today."
+
+
+Section: "Sound Familiar?" — pain points grid, 6 cards, dark style with red/orange accent icon:
+
+Card 1 — "Leads Slipping Through the Cracks"
+
+• "Someone fills out your form at 11pm. By the time you see it Monday morning, they've already gone with your competitor. You're losing deals because you can't respond fast enough."
+Card 2 — "Drowning in Emails"
+
+• "You spend the first 2 hours of every day sorting through your inbox instead of actually running your business. Half of it doesn't even need your attention."
+Card 3 — "Manual Data Entry Eating Your Day"
+
+• "Copying info from emails to spreadsheets to your CRM to invoices. The same data, entered 4 different times. It's 2026 — this shouldn't be your job."
+Card 4 — "Follow-Ups You Keep Forgetting"
+
+• "You know you should follow up with that prospect from last week. And that client who hasn't paid. And that vendor quote. But it's on a sticky note somewhere and you forgot. Again."
+Card 5 — "Your Team Asks You the Same Questions"
+
+• "How do I onboard this client? Where's that template? What's the process for X? You're the bottleneck because nothing is documented or automated."
+Card 6 — "You Know AI Could Help But It's Too Complicated"
+
+• "You've seen the tools. You've watched the YouTube videos. You tried ChatGPT. But connecting everything together into something that actually runs your business? That's where you got stuck."
+
+Section: "What We Actually Do" — clean text block:
+
+Headline: "We Build Systems That Do Your Busywork — Permanently"
+
+"We don't sell software. We don't give you a login and say 'figure it out.' We sit down with you, learn exactly how your business runs, and build custom automated workflows that handle the repetitive stuff you hate. Lead follow-up. Email management. Client onboarding. Invoicing. Reporting. Data entry. All of it — running 24/7 without you lifting a finger.
+
+We use enterprise-grade automation tools (including n8n, the platform trusted by 50,000+ companies) combined with AI to create systems that actually work for YOUR specific business. Not a template. Not a generic chatbot. A custom system built around how you operate."
+
+
+Section: "The Automations Business Owners Actually Ask For" — 8 cards:
+
+Card 1 — "Instant Lead Response"
+
+• "New lead comes in from your website, Facebook, or Google → AI sends a personalized response within 60 seconds → qualifies them → books a call on your calendar. You wake up to booked appointments."
+Card 2 — "Smart Email Management"
+
+• "AI reads every incoming email, drafts replies for your approval, flags urgent ones to your phone, and files the rest. You go from 200 emails/day to 10 that actually need you."
+Card 3 — "Automated Client Onboarding"
+• "New client signs up → welcome email, intake form, contract, calendar booking, and setup docs all sent automatically. Professional first impression, zero manual work."
+Card 4 — "CRM That Updates Itself"
+
+• "Every call, email, and meeting automatically logged. Deal stages update themselves. Follow-up reminders fire on schedule. Your pipeline is always accurate without anyone touching it."
+Card 5 — "Content That Posts Itself"
+
+• "AI writes social media posts and newsletters in your brand voice, schedules them across all platforms, and sends you a weekly performance report."
+Card 6 — "Invoicing & Payment Collection"
+
+• "Project complete → invoice auto-generated and sent → payment tracked → polite reminder sent if overdue. Your cash flow runs on autopilot."
+Card 7 — "Daily Business Intelligence Briefing"
+
+• "Every morning at 8am, get a summary of: new leads, revenue, pending tasks, industry news, and what needs your attention today. Like having a personal chief of staff."
+Card 8 — "Employee / Team Automation"
+
+• "New hire → onboarding docs sent automatically. Client assigned → team notified with all details. Report due → auto-generated from your data. Your team spends less time on admin, more time on work that matters."
+
+Section: "Real Results" — stats/metrics row, large numbers:
+
+"60 seconds" — Average lead response time (vs 24+ hours manually)
+"10+ hours/week" — Time saved per business owner
+"3x" — Increase in lead-to-call conversion rate
+"$0 in ongoing software fees" — Our automation tools are open-source (self-hosted, your data stays yours)
+
+
+Section: "How It Works" — 4 steps, numbered, clean:
+
+Step 1 — "Free Automation Audit (15 min)"
+
+• "We hop on a quick call and map out your current workflow. We'll identify at least 3 tasks that are eating your time and can be automated immediately."
+Step 2 — "We Design Your System"
+
+• "Based on your business, we create a custom automation blueprint — what gets automated, how it connects, and what results to expect. You approve before we build anything."
+Step 3 — "We Build & Test Everything"
+
+• "Our team builds your entire automation system, tests it end-to-end, and makes sure it works perfectly with your existing tools. You don't touch anything technical."
+Step 4 — "Go Live + We've Got Your Back"
+
+• "Your automations go live. We walk you through everything, make sure you're comfortable, and provide support to keep it running smooth."
+
+Section: "Works With the Tools You Already Use" — logo grid, 4 columns:
+Row 1: Gmail, Outlook, Google Sheets, Excel
+Row 2: HubSpot, Salesforce, Pipedrive, Zoho
+Row 3: Slack, WhatsApp, Telegram, SMS
+Row 4: Stripe, QuickBooks, Xero, PayPal
+Row 5: Shopify, WordPress, Calendly, Notion
+Row 6: Facebook Ads, Google Ads, LinkedIn, Instagram
+
+Below: "And 1,000+ more. If you use it, we can automate it."
+
+
+Section: "Who This Is For" — two columns:
+
+Great fit ✅
+
+• Business owners spending 10+ hours/week on repetitive tasks
+• Companies with 2-50 employees ready to scale without hiring
+• Executives who want better reporting and visibility
+• Sales teams losing leads to slow follow-up
+• Service businesses drowning in client onboarding
+• Anyone who's tried Zapier/Make and hit a wall
+Not for you ❌
+
+• You want a generic chatbot (we build real business systems)
+• You're looking for the cheapest option (we're not the cheapest — we're the best)
+• You don't have a business yet (we automate existing operations)
+
+Section: "Packages" — 3 tiers:
+
+Tier 1 — "Starter" — $499
+
+• 1 custom automation workflow
+• AI-powered
+• Full setup, testing & training
+• 14-day support
+• "Perfect for: Automating your #1 time-waster"
+Tier 2 — "Growth" — $1,499 (tag: "Most Popular")
+
+• 3 custom workflows
+• Full business process mapping
+• AI agents integrated
+• 30-day priority support
+• 48-hour build turnaround
+• "Perfect for: Automating your core operations"
+Tier 3 — "Enterprise" — $3,999
+
+• Unlimited workflows
+• Complete operational automation
+• Dedicated support for 90 days
+• Monthly strategy calls
+• Ongoing optimization
+• "Perfect for: Running your business on autopilot"
+Below: "Every package includes: custom design, build, testing, documentation, and a hands-on training walkthrough."
+
+
+Section: "FAQ"
+
+"I'm not technical at all. Is this for me?" → "That's exactly who this is for. We handle everything. You just tell us what's eating your time and we make it stop."
+
+"How is this different from Zapier?" → "Zapier is like LEGO Duplo — fine for basic stuff. We build with the real thing. More powerful, more flexible, and self-hosted so your data stays yours. Plus you don't pay monthly software fees."
+
+"How long until I see results?" → "Most clients have their first automation running within 48 hours of our kickoff call."
+
+"What if I need changes later?" → "We train you on how to make simple tweaks yourself. For bigger changes, we're a message away."
+
+"Is my business data safe?" → "Everything runs on your own server. Your data never touches a third-party cloud. You own it completely."
+
+"What if automation breaks?" → "All packages include support. If something stops working, we fix it. That's the deal."
+
+
+Final CTA Section:
+
+• Headline: "You're Working Too Hard on Things That Don't Need You"
+• Subheadline: "Let AI handle the busywork. You handle the business."
+• Big button: "Get Your Free Automation Audit"
+• Below: "15 minutes. No commitment. No tech jargon. Just a conversation about what's eating your time."

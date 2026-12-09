@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(220 20% 10%);
+  
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(220 20% 10%);
+  
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(220 20% 10%);
+  
+  --color-primary: hsl(22 92% 58%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  
+  --color-secondary: hsl(220 10% 96%);
+  --color-secondary-foreground: hsl(220 20% 10%);
+  
+  --color-muted: hsl(220 10% 96%);
+  --color-muted-foreground: hsl(220 10% 45%);
+  
+  --color-accent: hsl(22 92% 58%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  
+  --color-border: hsl(220 10% 92%);
+  --color-input: hsl(220 10% 92%);
+  --color-ring: hsl(22 92% 58%);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem; 
+  --radius-xl: 1rem; 
+  --radius-2xl: 1.25rem; 
+}
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 15% 97%) 100%);
+  }
+  .gradient-section {
+    background: linear-gradient(180deg, hsl(220 15% 97%) 0%, hsl(0 0% 100%) 100%);
+  }
+  .gradient-cta {
+    background: linear-gradient(135deg, hsl(22 92% 58%) 0%, hsl(15 85% 50%) 100%);
+  }
+  .nav-cta {
+    background: rgb(17 24 39);
+  }
+  .card-elevated {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl border border-white/60 shadow-sm;
+  }
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-primary to-amber-400 bg-clip-text text-transparent;
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

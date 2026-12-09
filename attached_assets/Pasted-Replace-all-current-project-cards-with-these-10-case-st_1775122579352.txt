@@ -1,0 +1,110 @@
+Replace all current project cards with these 10 case studies. Same card format as the screenshot: Client name (left), Impact metric (orange), Tags (orange pills), Challenge + Solution (right). Filter categories: All, Email Automation, Call Center AI, Workflow Automation, Knowledge Base AI, Custom Builds, Lead Generation
+
+
+PROJECT 1 — REAL (based on William/real estate client)
+
+Client: Real Estate Investment Firm
+Impact: 15 hrs/week saved
+Tags: OpenClaw CRM Real Estate Custom Builds
+
+Challenge: Agents were manually tracking leads across spreadsheets, missing follow-ups, and losing deals to slow response times. Owner had no visibility into pipeline status.
+
+Solution: Built a custom AI dashboard connected to OpenClaw that auto-tracks every lead, sends follow-up messages, updates deal stages, and delivers a daily pipeline briefing to the owner. Team went from losing 30% of leads to responding within 60 seconds.
+
+
+PROJECT 2 — REAL (based on Frank)
+
+Client: Independent Business Consultant
+Impact: 200+ leads/month generated
+Tags: OpenClaw Lead Generation LinkedIn Custom Builds
+
+Challenge: Solo consultant spending 3+ hours daily manually searching job boards and LinkedIn for prospects. No system for tracking outreach or follow-ups.
+
+Solution: Deployed an AI agent that scrapes LinkedIn, Wellfound, and Otta for matching prospects, enriches data with emails and phone numbers, and delivers qualified leads to a spreadsheet daily. Automated LinkedIn outreach with personalized messages — all within safe platform limits.
+
+
+PROJECT 3 — REAL (based on Dustin)
+
+Client: Small Business Owner (Canada)
+Impact: Full AI assistant running 24/7
+Tags: OpenClaw Personal Assistant Email Automation
+
+Challenge: Non-technical business owner wanted an AI assistant but had zero experience with any tech tools. Needed hand-holding from start to finish.
+
+Solution: Set up OpenClaw from scratch on his machine via screen-share, configured a personal AI agent for email management, daily briefings, and task automation. Provided step-by-step training so he could manage it independently. Phase 2 in progress for custom business automations.
+
+
+PROJECT 4 — REAL (based on Deano/ERC claims)
+
+Client: ERC Claims Company
+Impact: 40+ qualified leads/week
+Tags: Lead Generation Data Enrichment Custom Builds
+
+Challenge: Company needed to find businesses eligible for Employee Retention Credit claims but had no scalable way to prospect beyond manual Google searches.
+
+Solution: Built an AI agent that scrapes the internet for companies matching their ICP, enriches every record with verified emails and phone numbers, and delivers a clean spreadsheet weekly. Client's team handles outreach — agent handles all the research.
+
+
+PROJECT 5 — NEW (realistic — dental office)
+
+Client: Multi-Location Dental Practice
+Impact: 93% of calls answered (up from 64%)
+Tags: Call Center AI Appointment Booking Healthcare
+
+Challenge: Front desk staff couldn't keep up with call volume across 3 locations. 36% of calls went to voicemail. Patients were booking with competitors because no one picked up.
+
+Solution: Deployed an AI phone agent that answers every call instantly — books appointments directly on their calendar, answers insurance questions, and routes emergencies to the right office. After-hours calls now handled automatically instead of going to voicemail.
+
+
+PROJECT 6 — NEW (realistic — e-commerce)
+
+Client: E-Commerce Brand (Shopify)
+Impact: $12K/month saved on support staff
+Tags: Call Center AI Email Automation E-Commerce
+
+Challenge: 400+ customer emails per day about order status, returns, and product questions. 3 full-time support reps couldn't keep up. Average response time was 18 hours.
+Solution: Built an AI system that auto-responds to 80% of support emails (order tracking, return instructions, FAQs) within 2 minutes. Complex issues get escalated to the human team with full context. Response time dropped from 18 hours to under 5 minutes.
+
+
+PROJECT 7 — NEW (realistic — marketing agency)
+
+Client: Digital Marketing Agency
+Impact: 22 hrs/week saved per team member
+Tags: Workflow Automation n8n Content Agency
+
+Challenge: Team of 8 spending most of their time on reporting, client onboarding, and content scheduling — not actual strategy work. Each new client onboarding took 4+ hours of manual setup.
+
+Solution: Automated the entire client onboarding flow — new client signs up, welcome email sends, intake form delivers, credentials are collected, and project workspace is created automatically. Weekly client reports now auto-generate from live data. Content calendar posts across all platforms on schedule.
+
+
+PROJECT 8 — NEW (realistic — law firm)
+
+Client: Boutique Legal Firm
+Impact: 120 hrs/month saved
+Tags: Knowledge Base AI Document Processing Legal
+
+Challenge: Lawyers spending 30% of their day manually searching through past case files and drafting standard responses. No centralized knowledge system.
+
+Solution: Deployed a secure, local AI knowledge base trained on their entire document archive. Lawyers now ask questions in plain English and get relevant case references, draft responses, and precedent summaries in seconds — all running locally with zero data leaving their network.
+
+
+PROJECT 9 — NEW (realistic — real estate brokerage)
+
+Client: Real Estate Brokerage (15 agents)
+Impact: 3x more showings booked
+Tags: Call Center AI Lead Generation Real Estate
+
+Challenge: Listing inquiry calls going unanswered evenings and weekends — peak times when buyers actually call. Agents were too busy showing properties to answer the phone.
+
+Solution: AI phone agent answers every listing inquiry 24/7, qualifies the buyer (budget, timeline, pre-approval status), and books showings directly on the agent's calendar. Sends a text summary to the agent after every call. Weekend showing bookings tripled in the first month.
+
+
+PROJECT 10 — NEW (realistic — insurance agency)
+
+Client: Independent Insurance Agency
+Impact: 50+ quotes processed/week automatically
+Tags: Workflow Automation n8n Email Automation Insurance
+
+Challenge: Quote requests came in via email, phone, and web forms — all handled manually. Agency owner was the bottleneck, copying data between 4 different systems.
+
+Solution: Built an n8n workflow that captures quote requests from all channels, auto-fills carrier quote forms, sends comparison quotes to clients, and follows up if no response in 48 hours. Owner went from processing quotes all day to reviewing final approvals for 15 minutes each morning.

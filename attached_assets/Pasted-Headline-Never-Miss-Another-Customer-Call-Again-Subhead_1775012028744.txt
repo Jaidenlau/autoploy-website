@@ -1,0 +1,137 @@
+Headline: "Never Miss Another Customer Call Again"
+
+Subheadline (gray): "74% of calls to small businesses go unanswered. Every missed call is a lost customer who called your competitor instead. Our AI phone agents pick up every single call — 24/7, 365 days a year — so you never lose revenue to a ringing phone again."
+
+CTA: "Get a Free Call Audit" → Calendly
+
+Below CTA small text: "We'll analyze how many calls you're missing and how much revenue it's costing you."
+
+
+Section: "This Is Costing You More Than You Think" — pain point cards:
+
+Card 1 — "You Miss Calls While You're Working"
+
+• "You're with a client, on a job site, in a meeting, or just busy running your business. The phone rings. You can't pick up. That caller? They don't leave a voicemail. They Google the next company and call them instead. You just lost a paying customer and don't even know it."
+Card 2 — "After-Hours = Zero Coverage"
+
+• "Your business closes at 6pm. Your customers don't. They call at 8pm, on weekends, on holidays. Every one of those calls goes to voicemail — and 80% of callers hang up when they hear a voicemail greeting. That's revenue walking out the door every single night."
+Card 3 — "Your Receptionist Can Only Handle One Call"
+
+• "When 3 calls come in at once, 2 people get put on hold or sent to voicemail. You're paying a full-time salary for someone who can only talk to one person at a time. Meanwhile your AI competitors are answering every call instantly."
+Card 4 — "Receptionists Cost $3,000-$5,000/Month"
+
+• "Salary, benefits, sick days, training, turnover. And they still can't work nights, weekends, or holidays. You're paying premium prices for part-time coverage."
+Card 5 — "Callers Hate Being Put on Hold"
+
+• "60% of customers say being put on hold is the most frustrating part of calling a business. Long hold times = bad reviews, lost clients, and damaged reputation. AI answers in under 1 second. Every time."
+Card 6 — "You Have No Idea How Many Calls You're Losing"
+
+• "Most business owners don't track missed calls. You don't know if you missed 5 calls today or 50. You're flying blind on one of your most important revenue channels."
+
+Section: "What Your AI Phone Agent Does"
+
+Headline: "A Receptionist That Never Sleeps, Never Calls in Sick, and Handles 100 Calls at Once"
+
+Feature 1 — "Answers Every Call Instantly"
+
+• "No rings, no hold music, no voicemail. Every call picked up in under 1 second — whether it's 2pm on a Tuesday or 11pm on Christmas."
+Feature 2 — "Sounds Like a Real Person"
+
+• "Natural conversation, not a robot menu. Your AI agent greets callers by name (if they're in your system), understands what they need, and responds conversationally. Callers won't know it's AI."
+Feature 3 — "Books Appointments Directly on Your Calendar"
+
+• "Caller wants to schedule? Your AI checks your live availability and books it on the spot. Confirmation sent to both of you. No back-and-forth, no double-booking."
+Feature 4 — "Answers FAQs About Your Business"
+
+• "Pricing, hours, location, services, policies — your AI knows it all. Handles the 80% of calls that are routine questions so you only deal with calls that actually need you."
+Feature 5 — "Qualifies Leads Before They Reach You"
+
+• "AI asks the right questions: What do you need? What's your budget? When do you need it? By the time the lead reaches you, it's pre-qualified and ready to close."
+Feature 6 — "Transfers to You When Needed"
+
+• "Complex issue? High-value client? VIP caller? AI recognizes when a human is needed and transfers the call to you or your team instantly — with full context of what was discussed."
+Feature 7 — "Handles Multiple Calls Simultaneously"
+
+• "5 people call at the same time? All 5 get answered instantly. No hold queues, no busy signals. Your business scales without adding staff."
+Feature 8 — "Logs Everything to Your CRM"
+
+• "Every call recorded, transcribed, and summarized. Caller info, what they asked, what was resolved, and next steps — all logged automatically. Nothing falls through the cracks."
+
+Section: "Industries That Need This Yesterday"
+
+• Medical & Dental Offices — Patient scheduling, appointment reminders, insurance questions, after-hours triage routing
+• Law Firms — New client intake, case status inquiries, consultation booking, overflow call handling
+• Real Estate — Listing inquiries, showing scheduling, buyer/seller qualification, 24/7 property info
+• Home Services (HVAC, Plumbing, Electrical) — Emergency dispatch, appointment booking, quote requests, after-hours service calls
+• Restaurants — Reservations, takeout orders, hours/menu questions, large party bookings
+• Auto Dealerships & Repair Shops — Service scheduling, parts inquiries, test drive booking, recall notifications
+• Insurance Agencies — Quote requests, claims intake, policy questions, renewal reminders
+• Fitness & Wellness — Class booking, membership inquiries, schedule changes, trial signups
+• Property Management — Maintenance requests, tenant inquiries, showing scheduling, emergency routing
+• E-Commerce & Retail — Order status, returns, product questions, store hours
+
+Section: "The Math That Makes This Obvious"
+
+"The average missed call costs a small business $100-$1,200 in lost revenue (depending on your industry).
+
+If you're missing just 5 calls a day:
+• 5 missed calls × $200 avg value = $1,000/day lost
+• That's $30,000/month walking out the door
+
+An AI phone agent costs a fraction of a single receptionist's salary and never misses a call. Ever.
+
+One recovered call pays for an entire month of service."
+
+
+Section: "AI vs Human Receptionist vs Voicemail" — comparison table:
+
+copy
+
+
+|                                | AI Phone Agent     | Human Receptionist    | Voicemail                 |
+| ------------------------------ | ------------------ | --------------------- | ------------------------- |
+| Available 24/7/365             | ✅                  | ❌                     | ✅ (but nobody leaves one) |
+| Answers instantly              | ✅ (<1 sec)         | ⚠️ (if not busy)      | ❌                         |
+| Handles multiple calls at once | ✅ Unlimited        | ❌ (1 at a time)       | ❌                         |
+| Books appointments live        | ✅                  | ✅                     | ❌                         |
+| Qualifies leads                | ✅                  | ⚠️ (inconsistent)     | ❌                         |
+| Logs to CRM automatically      | ✅                  | ⚠️ (if they remember) | ❌                         |
+| Calls in sick                  | ❌ Never            | ✅ Regularly           | N/A                       |
+| Needs training                 | ❌ (one-time setup) | ✅ (ongoing)           | N/A                       |
+
+
+Section: "How We Set It Up" — 4 steps:
+
+Step 1 — "Call Audit (Free)"
+
+• "We analyze your current call volume, missed calls, and what it's costing you. You'll see the exact dollar amount you're leaving on the table."
+Step 2 — "We Build Your AI Agent"
+
+• "We train your AI on your business — your services, pricing, FAQs, booking rules, and tone of voice. It sounds like YOUR receptionist, not a generic robot."
+Step 3 — "Connect Your Phone Line"
+
+• "We connect the AI to your existing business number. No new number needed. Calls route through AI first, then to you when needed."
+Step 4 — "Go Live — Every Call Answered"
+
+• "From day one, every call gets picked up. You get a dashboard showing call volume, outcomes, appointments booked, and leads captured."
+
+Section: "FAQ"
+"Will callers know it's AI?" → "Most won't. Our AI agents use natural language and conversational tone. We customize the voice, personality, and knowledge to match your brand. Callers just think you hired a really good receptionist."
+
+"What happens if AI can't handle a call?" → "It transfers to you or your team immediately with full context — what the caller asked, what was discussed, and what they need. You pick up right where AI left off."
+
+"Do I need to change my phone number?" → "No. We connect to your existing business number. Your customers call the same number they always have."
+
+"What if I already have a receptionist?" → "Perfect. AI handles overflow, after-hours, and weekends. Your receptionist handles VIP clients and complex issues. Best of both worlds."
+
+"How fast can this be set up?" → "Most AI phone agents are live within 48-72 hours of our kickoff call."
+
+"Can it handle calls in Spanish / other languages?" → "Yes. We can set up multilingual support depending on your customer base."
+
+
+Final CTA:
+
+• Headline: "Every Missed Call Is a Customer You'll Never Get Back"
+• Subheadline: "Stop letting revenue ring out. Let AI pick up."
+• Button: "Get Your Free Call Audit"
+• Below: "We'll show you exactly how many calls you're missing and what it's costing you. 15 minutes, no commitment."
