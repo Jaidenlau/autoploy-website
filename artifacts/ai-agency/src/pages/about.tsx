@@ -48,7 +48,7 @@ const cofounders = [
   {
     name: "Jaiden Lau",
     role: "Co-Founder",
-    image: `${BASE}team-jaiden-v4.jpg`,
+    image: `${BASE}team-jaiden-v5.jpg`,
     bio: "Entrepreneur who has built multiple AI apps and SaaS products in the last four years.",
     links: [
       { icon: "linkedin", href: "https://www.linkedin.com/in/jaiden-lau-372546227/", label: "LinkedIn" },
@@ -150,7 +150,7 @@ export default function About() {
               {cofounders.map((person, i) => (
                 <FadeIn key={person.name} delay={i * 0.07}>
                   <div className="rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col items-center text-center px-6 pt-8 pb-6 h-full">
-                    <div className="w-24 h-24 rounded-full overflow-hidden ring-4 ring-orange-100 mb-4 shrink-0">
+                    <div className="w-40 h-40 rounded-full overflow-hidden ring-4 ring-orange-100 mb-4 shrink-0">
                       <img
                         src={person.image}
                         alt={person.name}

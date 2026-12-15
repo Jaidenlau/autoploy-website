@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import { PageTransition, FadeIn } from "@/components/ui/PageTransition";
 import { FolderOpen, Lock, X, MessageSquareQuote, ChevronLeft, ChevronRight, ChevronDown, Play, Globe, Instagram, Linkedin, Building2, Image as ImageIcon } from "lucide-react";
@@ -832,6 +832,52 @@ function ProjectItem({
   );
 }
 
+const INDUSTRIES: { slug: string; labelKey: string; titles: string[] }[] = [
+  { slug: "finance", labelKey: "projects.finance", titles: ["ERP & Workflow System", "Internal Strategy Advisor", "AI Threat Monitoring & Incident Response", "AI Email Security & Phishing Defence", "SFG ERC & IEEPA Lead Intelligence Tracker", "Insurance Prospect Scraper", "Client Onboarding Autopilot", "Tax Refund Lead Intelligence"] },
+  { slug: "healthcare", labelKey: "projects.healthcare", titles: ["Orthodontic Patient Lead System", "Dreas Healthcare Patient Lead Tracker", "After-Hours Call Handling", "Veterinary Clinic Phone Agent", "AI-Powered Compliance & Data Governance", "Verified Knowledge Base"] },
+  { slug: "legal", labelKey: "projects.legal", titles: ["Claude Projects for Legal Team", "Law Firm Intake & Appointment Agent", "AI Insider Threat Detection & Access Control", "Injury Law & IEEPA Tariff Prospect Engine"] },
+  { slug: "real-estate", labelKey: "projects.realEstate", titles: ["Lead-to-Close Automation", "Real Estate Founder AI Assistant"] },
+];
+
+const SERVICE_FILTERS = [...projectCategories, { slug: "ai-cybersecurity", label: "AI Cybersecurity" }];
+
+function matchesFilter(p: Project, filter: string): boolean {
+  if (filter === "all") return true;
+  if (filter === "enterprise") return !!p.enterprise;
+  if (filter === "photos") return hasPhotos(p);
+  const industry = INDUSTRIES.find((i) => i.slug === filter);
+  if (industry) return industry.titles.includes(p.title);
+  return (Array.isArray(p.category) ? p.category.includes(filter) : p.category === filter) || p.tags.some((tag) => tag.toLowerCase().replace(/\s+/g, "-") === filter);
+}
+
+function FilterLink({ slug, label, count, active, icon }: { slug: string; label: string; count: number; active: boolean; icon?: ReactNode }) {
+  return (
+    <Link
+      href={slug === "all" ? "/past-projects" : `/past-projects?category=${slug}`}
+      className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
+        active ? "bg-primary/10 text-primary font-semibold" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+      }`}
+    >
+      {icon}
+      <span className="flex-1 leading-snug">{label}</span>
+      <span className={`text-xs tabular-nums ${active ? "text-primary" : "text-gray-400"}`}>{count}</span>
+    </Link>
+  );
+}
+
+function FilterChip({ slug, label, count, active }: { slug: string; label: string; count: number; active: boolean }) {
+  return (
+    <Link
+      href={slug === "all" ? "/past-projects" : `/past-projects?category=${slug}`}
+      className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-all ${
+        active ? "gradient-cta text-white shadow-md shadow-primary/20" : "bg-white text-gray-600 border border-gray-200"
+      }`}
+    >
+      {label} <span className={active ? "text-white/80" : "text-gray-400"}>{count}</span>
+    </Link>
+  );
+}
+
 export default function PastProjects() {
   const searchString = useSearch();
   const params = new URLSearchParams(searchString);
@@ -839,10 +885,7 @@ export default function PastProjects() {
   const [lightbox, setLightbox] = useState<{ project: Project; index: number } | null>(null);
   const { t } = useTranslation();
 
-  const filtered = (activeCategory === "all"
-    ? projects
-    : projects.filter(p => (Array.isArray(p.category) ? p.category.includes(activeCategory) : p.category === activeCategory) || p.tags.some(tag => tag.toLowerCase().replace(/\s+/g, '-') === activeCategory))
-  ).sort((a, b) => {
+  const filtered = projects.filter((p) => matchesFilter(p, activeCategory)).sort((a, b) => {
     const aPriority = a.priority ? 1 : 0;
     const bPriority = b.priority ? 1 : 0;
     if (bPriority !== aPriority) return bPriority - aPriority;
@@ -850,6 +893,14 @@ export default function PastProjects() {
     const bHasMedia = (b.imagesAllowed && b.images && b.images.length > 0) || b.videoUrl ? 1 : 0;
     return bHasMedia - aHasMedia;
   });
+  const count = (slug: string) => projects.filter((p) => matchesFilter(p, slug)).length;
+  const showGroups = [
+    { slug: "all", label: t("projects.allWork"), icon: <FolderOpen className="w-4 h-4 shrink-0" /> },
+    { slug: "enterprise", label: t("projects.enterpriseClients"), icon: <Building2 className="w-4 h-4 shrink-0" /> },
+    { slug: "photos", label: t("projects.withPhotos"), icon: <ImageIcon className="w-4 h-4 shrink-0" /> },
+  ];
+  const serviceGroups = SERVICE_FILTERS.map((c) => ({ slug: c.slug, label: c.label })).filter((c) => count(c.slug) > 0);
+  const industryGroups = INDUSTRIES.map((i) => ({ slug: i.slug, label: t(i.labelKey as any) as string })).filter((i) => count(i.slug) > 0);
   const enterpriseWork = filtered.filter((p) => p.enterprise);
   const withPhotos = [...enterpriseWork, ...filtered.filter((p) => !p.enterprise && hasPhotos(p))];
   const textOnly = filtered.filter((p) => !p.enterprise && !hasPhotos(p));
@@ -859,48 +910,48 @@ export default function PastProjects() {
     <PageTransition>
       <SEO title="AI Automation Case Studies | Real Results, Autoploy" description="See how we've helped businesses automate sales, customer support, lead gen, and operations with custom AI agents and workflows." />
       <div className="min-h-screen">
-        <section className="bg-white pt-32 pb-16 md:pt-40 md:pb-24">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="pt-32 md:pt-36 pb-24 md:pb-32 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <p className="text-primary font-medium text-sm mb-3 uppercase tracking-wider">{t("projects.label")}</p>
-              <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">{t("projects.title")}</h1>
-              <p className="text-gray-500 max-w-2xl mx-auto">
-                {t("projects.subtitle")}
-              </p>
-            </FadeIn>
-          </div>
-        </section>
-
-        <section className="pb-24 md:pb-32">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <FadeIn delay={0.05} className="mb-10">
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href="/past-projects"
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    activeCategory === "all"
-                      ? "gradient-cta text-white shadow-md shadow-primary/20"
-                      : "bg-white text-gray-600 hover:bg-gray-50 border border-gray-200"
-                  }`}
-                >
-                  {t("projects.all")}
-                </Link>
-                {projectCategories.map(cat => (
-                  <Link
-                    key={cat.slug}
-                    href={`/past-projects?category=${cat.slug}`}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                      activeCategory === cat.slug
-                        ? "gradient-cta text-white shadow-md shadow-primary/20"
-                        : "bg-white text-gray-600 hover:bg-gray-50 border border-gray-200"
-                    }`}
-                  >
-                    {cat.label}
-                  </Link>
-                ))}
-              </div>
+              <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-8 md:mb-10">{t("nav.seeOurWork")}</h1>
             </FadeIn>
 
+            <div className="lg:hidden -mx-4 px-4 mb-6 flex gap-2 overflow-x-auto pb-2">
+              {[...showGroups, ...serviceGroups, ...industryGroups].map((f) => (
+                <FilterChip key={f.slug} slug={f.slug} label={f.label} count={count(f.slug)} active={activeCategory === f.slug} />
+              ))}
+            </div>
+
+            <div className="lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-10">
+              <aside className="hidden lg:block">
+                <nav aria-label="Filter projects" className="sticky top-28 space-y-6">
+                  <div className="space-y-0.5">
+                    {showGroups.map((f) => (
+                      <FilterLink key={f.slug} slug={f.slug} label={f.label} count={count(f.slug)} active={activeCategory === f.slug} icon={f.icon} />
+                    ))}
+                  </div>
+                  <div>
+                    <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-widest text-gray-400">{t("projects.servicesHeading")}</div>
+                    <div className="space-y-0.5">
+                      {serviceGroups.map((f) => (
+                        <FilterLink key={f.slug} slug={f.slug} label={f.label} count={count(f.slug)} active={activeCategory === f.slug} />
+                      ))}
+                    </div>
+                  </div>
+                  {industryGroups.length > 0 && (
+                    <div>
+                      <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-widest text-gray-400">{t("projects.industriesHeading")}</div>
+                      <div className="space-y-0.5">
+                        {industryGroups.map((f) => (
+                          <FilterLink key={f.slug} slug={f.slug} label={f.label} count={count(f.slug)} active={activeCategory === f.slug} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </nav>
+              </aside>
+
+              <div className="min-w-0">
             {filtered.length === 0 ? (
               <FadeIn className="text-center py-20">
                 <FolderOpen className="w-12 h-12 text-gray-300 mx-auto mb-4" />
@@ -932,6 +983,9 @@ export default function PastProjects() {
                 )}
               </>
             )}
+
+              </div>
+            </div>
 
             <FadeIn delay={0.1} className="mt-16">
               <div className="bg-gray-50 border border-gray-100 rounded-2xl p-10 md:p-14 text-center relative overflow-hidden">
