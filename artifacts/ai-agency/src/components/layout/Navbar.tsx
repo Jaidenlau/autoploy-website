@@ -56,14 +56,12 @@ export function Navbar() {
                   {t("nav.services")} <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
                 </Link>
 
-                <AnimatePresence>
-                  {servicesDropdownOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
+                <motion.div
+                      initial={false}
+                      animate={servicesDropdownOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 pt-3"
+                      aria-hidden={!servicesDropdownOpen}
+                      className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 ${servicesDropdownOpen ? "visible" : "invisible pointer-events-none"}`}
                     >
                       <div className="bg-white border border-gray-200 rounded-2xl shadow-xl shadow-black/8 w-[720px] max-w-[calc(100vw-2rem)]">
                         <div className="grid grid-cols-2 gap-0 p-3">
@@ -126,8 +124,6 @@ export function Navbar() {
                         </div>
                       </div>
                     </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
 
               <Link href="/pricing" className={`text-[13px] font-medium transition-colors hover:text-primary ${location === '/pricing' ? 'text-gray-900' : 'text-gray-500'}`}>
