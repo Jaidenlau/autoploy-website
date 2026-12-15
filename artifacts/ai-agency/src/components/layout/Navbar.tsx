@@ -152,11 +152,10 @@ export function Navbar() {
               >
                 {t("nav.enterprise")}
               </Link>
-
-              <LanguageSwitcher />
             </nav>
 
             <div className="flex items-center gap-3">
+              <LanguageSwitcher />
               <a
                 href="/#book"
                 className="hidden md:inline-flex h-11 items-center justify-center gap-2 rounded-full nav-cta px-6 text-sm font-medium text-white hover:opacity-90 transition-all shadow-lg shadow-gray-900/25"
@@ -213,7 +212,6 @@ export function Navbar() {
 
                 <Link href="/about" className="text-sm font-medium text-gray-900">{t("nav.about")}</Link>
 
-                <LanguageSwitcher className="text-sm" />
 
                 <a
                   href="/#book"

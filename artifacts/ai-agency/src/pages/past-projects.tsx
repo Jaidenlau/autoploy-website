@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useSearch } from "wouter";
 import { PageTransition, FadeIn } from "@/components/ui/PageTransition";
-import { FolderOpen, Lock, X, MessageSquareQuote, ChevronLeft, ChevronRight, ChevronDown, Play, Globe, Instagram, Linkedin } from "lucide-react";
+import { FolderOpen, Lock, X, MessageSquareQuote, ChevronLeft, ChevronRight, ChevronDown, Play, Globe, Instagram, Linkedin, Building2, Image as ImageIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
@@ -20,6 +20,8 @@ interface Project {
   category: string | string[];
   title: string;
   client: string;
+  company?: string;
+  enterprise?: boolean;
   metric: string;
   timeAgo: string;
   challenge: string;
@@ -42,6 +44,32 @@ interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    category: ["ai-agent-team", "custom-ai-solutions"],
+    title: "Two AI Agent Platforms",
+    client: "SALUDSA, Ecuador",
+    company: "SALUDSA",
+    enterprise: true,
+    metric: "Built side by side in a 16-week engagement",
+    timeAgo: "2026",
+    challenge: "",
+    solution: "Two AI agent platforms built in parallel for SALUDSA in Ecuador over a 16-week engagement.",
+    tags: ["Custom AI Agent Team", "Custom AI Solutions", "Enterprise"],
+    imagesAllowed: false,
+  },
+  {
+    category: "custom-ai-solutions",
+    title: "ERP & Workflow System",
+    client: "Shahjalal Islami Bank PLC, Bangladesh",
+    company: "Shahjalal Islami Bank",
+    enterprise: true,
+    metric: "Around 25 modules for the bank's Common Services Division",
+    timeAgo: "In progress",
+    challenge: "",
+    solution: "An ERP with built-in workflows for the bank's Common Services Division, covering procurement and e-tendering, e-auction, a vendor portal, requisitions, inventory, warehouse, assets, contracts, invoicing and budget, plus facilities, transport, visitor and canteen management.",
+    tags: ["Custom AI Solutions", "ERP", "Banking", "Enterprise"],
+    imagesAllowed: false,
+  },
   {
     category: ["ai-agent-team", "custom-ai-solutions"],
     title: "Verified Knowledge Base",
@@ -653,27 +681,49 @@ function ProjectItem({
   const images = photos ? project.images! : [];
   const tileWidth =
     images.length === 1 ? "sm:w-[560px]" : images.length === 2 ? "sm:w-[calc(50%-6px)]" : "sm:w-[calc(33.333%-8px)]";
-  const pad = photos ? "px-5 sm:px-6" : "px-1 sm:px-2";
+  const featured = photos || !!project.enterprise;
+  const pad = featured ? "px-5 sm:px-6" : "px-1 sm:px-2";
+  const hasDetails = !!(project.challenge || project.solution);
 
   return (
-    <article className={photos ? "card-elevated overflow-hidden" : ""}>
+    <article className={featured ? "card-elevated overflow-hidden" : ""}>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className={`group w-full text-left flex items-center gap-3 py-4 ${pad}`}
+        onClick={() => hasDetails && setOpen((o) => !o)}
+        aria-expanded={hasDetails ? open : undefined}
+        className={`group w-full text-left flex items-center gap-3 py-4 ${pad} ${hasDetails ? "" : "cursor-default"}`}
       >
-        <span className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-          <span className="font-bold text-gray-900 group-hover:text-primary transition-colors sm:shrink-0 sm:max-w-[60%] sm:truncate">
+        <span className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+          {(project.company || photos) && (
+            <span className="flex items-center gap-2 shrink-0">
+              {project.company && <span className="font-extrabold text-gray-900">{project.company}</span>}
+              {project.enterprise && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wide">
+                  <Building2 className="w-3 h-3" />
+                  {t("nav.enterprise")}
+                </span>
+              )}
+              {photos && (
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-400" title={`${images.length} photo${images.length > 1 ? "s" : ""}`}>
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  {images.length}
+                </span>
+              )}
+              {project.company && <span className="hidden sm:inline text-gray-300">·</span>}
+            </span>
+          )}
+          <span className={`${project.company ? "font-semibold text-gray-700" : "font-bold text-gray-900"} group-hover:text-primary transition-colors sm:shrink-0 sm:max-w-[55%] sm:truncate`}>
             {project.title}
           </span>
           <span className="hidden sm:inline text-gray-300">·</span>
           <span className="min-w-0 text-sm text-gray-500 truncate">{project.metric}</span>
         </span>
-        <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-          {t("projects.details")}
-          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
-        </span>
+        {hasDetails && (
+          <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+            {t("projects.details")}
+            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+          </span>
+        )}
       </button>
 
       {photos && (
@@ -698,16 +748,20 @@ function ProjectItem({
         </div>
       )}
 
-      <div hidden={!open} className={`${pad} pb-6 ${photos ? "pt-5 border-t border-gray-100" : ""}`}>
-        <div className="grid md:grid-cols-2 gap-6">
-          <div>
-            <div className="text-sm font-semibold text-gray-900 mb-1.5">{t("projects.challenge")}</div>
-            <p className="text-sm text-gray-500 leading-relaxed">{project.challenge}</p>
-          </div>
-          <div>
-            <div className="text-sm font-semibold text-gray-900 mb-1.5">{t("projects.solution")}</div>
-            <p className="text-sm text-gray-500 leading-relaxed">{project.solution}</p>
-          </div>
+      <div hidden={!open} className={`${pad} pb-6 ${featured ? "pt-5 border-t border-gray-100" : ""}`}>
+        <div className={`grid gap-6 ${project.challenge && project.solution ? "md:grid-cols-2" : ""}`}>
+          {project.challenge && (
+            <div>
+              <div className="text-sm font-semibold text-gray-900 mb-1.5">{t("projects.challenge")}</div>
+              <p className="text-sm text-gray-500 leading-relaxed">{project.challenge}</p>
+            </div>
+          )}
+          {project.solution && (
+            <div>
+              <div className="text-sm font-semibold text-gray-900 mb-1.5">{t("projects.solution")}</div>
+              <p className="text-sm text-gray-500 leading-relaxed">{project.solution}</p>
+            </div>
+          )}
         </div>
         {project.testimonial && (
           <div className="mt-5 flex gap-3">
@@ -766,7 +820,7 @@ function ProjectItem({
               {project.client}
             </a>
           )}
-          {!photos && !project.imagesAllowed && (
+          {!photos && !project.imagesAllowed && !project.enterprise && (
             <span className="inline-flex items-center gap-1 text-xs text-gray-400">
               <Lock className="w-3 h-3" />
               {t("projects.imagesNotAuthLabel")}
@@ -796,8 +850,9 @@ export default function PastProjects() {
     const bHasMedia = (b.imagesAllowed && b.images && b.images.length > 0) || b.videoUrl ? 1 : 0;
     return bHasMedia - aHasMedia;
   });
-  const withPhotos = filtered.filter(hasPhotos);
-  const textOnly = filtered.filter((p) => !hasPhotos(p));
+  const enterpriseWork = filtered.filter((p) => p.enterprise);
+  const withPhotos = [...enterpriseWork, ...filtered.filter((p) => !p.enterprise && hasPhotos(p))];
+  const textOnly = filtered.filter((p) => !p.enterprise && !hasPhotos(p));
   const openImage = (project: Project, index: number) => setLightbox({ project, index });
 
   return (

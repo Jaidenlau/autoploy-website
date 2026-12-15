@@ -99,7 +99,7 @@ export default function Home() {
     <PageTransition>
       <SEO title="Autoploy | Custom AI Agents & Automation For Your Business" description="We build AI teams that handle your calls, leads, emails, and operations 24/7. No monthly fees. You own everything. Book a free strategy call today." />
       <div className="flex flex-col min-h-screen">
-        <section className="pt-48 pb-20 md:pt-56 md:pb-28 relative overflow-hidden bg-white">
+        <section className="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden bg-white">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(249,115,22,0.06),transparent_60%)]" />
 
           <AppIcon className="top-[14%] left-[6%]" delay={0}>
@@ -150,14 +150,6 @@ export default function Home() {
           <CursorTag name="Aisha" color="bg-violet-500" cursorColor="#8b5cf6" className="top-[50%] right-[14%]" delay={0.8} />
 
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <FadeIn>
-              <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-                <span className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-primary/[0.06] text-primary text-sm font-semibold tracking-widest uppercase border border-primary/20">
-                  {t("home.badge")}
-                </span>
-              </div>
-            </FadeIn>
-
             <FadeIn delay={0.05}>
               <h1 className="text-5xl md:text-[4.8rem] font-extrabold tracking-tight text-gray-900 mb-8 leading-[1.1]">
                 {t("home.heroPrefix")}<span className="text-gradient-accent">{t("home.heroHighlight")}</span>{t("home.heroSuffix")}
