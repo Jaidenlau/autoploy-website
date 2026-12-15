@@ -3,13 +3,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { PageTransition, FadeIn } from "@/components/ui/PageTransition";
 import { SEO } from "@/components/SEO";
 import { services } from "@/lib/data";
-import { GoogleReviewsInline, GoogleRatingsHeader, GoogleReviewsMarquee } from "@/components/GoogleReviews";
+import { GoogleReviewsInline, GoogleRatingsHeader } from "@/components/GoogleReviews";
 import { ArrowRight, Calendar, MessageCircle, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { HowItWorksSection, BarVisual, FlowVisual, TimelineVisual, MetricVisual } from "@/components/HowItWorks";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
-import { projects } from "@/pages/past-projects";
 
 function CalendlyEmbed() {
   const [, navigate] = useLocation();
@@ -354,96 +353,47 @@ export default function Home() {
           </div>
         </section>
 
-        {/* See Our Work in Action */}
-        <section className="py-20 md:py-28 bg-white border-t border-gray-100">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <FadeIn>
-              <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 text-center mb-16 tracking-tight">
-                See Our Work in Action
-              </h2>
-            </FadeIn>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {projects.slice(0, 6).map((project, i) => (
-                <FadeIn key={project.title} delay={i * 0.05}>
-                  <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden flex flex-col h-full hover:border-primary/30 hover:shadow-md transition-all">
-                    <div className="p-7 flex flex-col flex-1">
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {project.tags.map((tag) => (
-                          <span key={tag} className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-primary/8 text-primary">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <h3 className="text-lg font-bold text-gray-900 mb-3 leading-tight">{project.title}</h3>
-                      <p className="text-gray-500 text-sm leading-relaxed flex-1">{project.metric}</p>
-                      <Link
-                        href="/past-projects"
-                        className="inline-flex items-center gap-1.5 text-primary text-sm font-semibold mt-5 hover:gap-2.5 transition-all"
-                      >
-                        Read more <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                    {project.images?.[0] && (
-                      <div className="relative h-40 overflow-hidden border-t border-gray-100">
-                        <img
-                          src={project.images[0]}
-                          alt={project.title}
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    )}
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-
-            <FadeIn delay={0.3}>
-              <div className="text-center mt-14">
-                <Link
-                  href="/past-projects"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-gray-200 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition-all"
-                >
-                  View All Projects <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </FadeIn>
+        {/* See Our Work */}
+        <section className="py-12 md:py-14 bg-white border-t border-gray-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <Link
+              href="/past-projects"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-gray-200 text-gray-800 font-semibold hover:border-primary/40 hover:text-primary transition-all"
+            >
+              {t("nav.seeOurWork")} <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </section>
 
-        <GoogleReviewsMarquee />
-
-        <section className="py-28 md:py-36 bg-gradient-to-b from-orange-50/60 to-white relative overflow-hidden">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <section className="py-16 md:py-24 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
-              <div className="text-center">
-                <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-6">{t("home.ctaLabel")}</p>
-
-                <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
-                  {t("home.ctaTitle")}
-                </h2>
-
-                <p className="text-gray-500 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-                  {t("home.ctaSubtitle")}
-                </p>
-
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-                  <a
-                    href="https://wa.me/85228105510?text=Hello%20I'd%20like%20to%20learn%20more%20about%20your%20services."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl gradient-cta text-white font-semibold text-lg hover:opacity-90 transition-all shadow-lg shadow-primary/25"
-                  >
-                    <MessageCircle className="w-5 h-5" />
-                    {t("home.messageWhatsApp")}
-                  </a>
-                  <a
-                    href="#book"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl gradient-cta text-white font-semibold text-lg hover:opacity-90 transition-all shadow-lg shadow-primary/25"
-                  >
-                    <Calendar className="w-5 h-5" />
-                    {t("home.bookCall")}
-                  </a>
+              <div className="relative overflow-hidden rounded-3xl bg-gray-900 px-8 py-12 md:px-14 md:py-16">
+                <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-primary/25 blur-3xl" />
+                <div className="relative grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+                  <div>
+                    <p className="text-primary font-semibold text-xs uppercase tracking-widest mb-4">{t("home.ctaLabel")}</p>
+                    <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">{t("home.ctaTitle")}</h2>
+                    <p className="text-gray-400 leading-relaxed max-w-lg">{t("home.ctaSubtitle")}</p>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <a
+                      href="#book"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-semibold text-gray-900 hover:bg-gray-100 transition-colors"
+                    >
+                      <Calendar className="w-5 h-5 text-primary" />
+                      {t("home.bookCall")}
+                    </a>
+                    <a
+                      href="https://wa.me/85228105510?text=Hello%20I'd%20like%20to%20learn%20more%20about%20your%20services."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-4 font-semibold text-white hover:bg-white/5 transition-colors"
+                    >
+                      <MessageCircle className="w-5 h-5" />
+                      {t("home.messageWhatsApp")}
+                    </a>
+                  </div>
                 </div>
               </div>
             </FadeIn>
