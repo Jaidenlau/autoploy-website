@@ -71,6 +71,19 @@ export const projects: Project[] = [
     imagesAllowed: false,
   },
   {
+    category: "custom-ai-solutions",
+    title: "ERP & Workflow System",
+    client: "BRAC Bank PLC, Bangladesh",
+    company: "BRAC Bank",
+    enterprise: true,
+    metric: "Procurement, inventory, assets and contracts in one workflow system",
+    timeAgo: "2026",
+    challenge: "",
+    solution: "An ERP with built-in workflows covering procurement and e-tendering, e-auction, a vendor portal, requisitions, inventory, warehouse, assets, contracts, invoicing and budget, plus facilities, transport, visitor and canteen management.",
+    tags: ["Custom AI Solutions", "ERP", "Banking", "Enterprise"],
+    imagesAllowed: false,
+  },
+  {
     category: ["ai-agent-team", "custom-ai-solutions"],
     title: "Verified Knowledge Base",
     client: "Bastien Le Coz",
@@ -386,8 +399,10 @@ export const projects: Project[] = [
   },
   {
     category: "lead-gen-outreach",
-    title: "SFG ERC & IEEPA Lead Intelligence Tracker",
+    title: "ERC & IEEPA Lead Intelligence Tracker",
     client: "Dean, SFG Capital",
+    company: "SFG Capital",
+    priority: true,
     metric: "46 ERC outreach-ready prospects + 147 PPP strictly assessed, tracked in a live dashboard",
     timeAgo: "Active",
     challenge: "SFG Capital needed a systematic way to identify and track businesses eligible for ERC and IEEPA/PPP relief, separating evidence-confirmed opportunities from outreach-ready prospects and those requiring further validation. Manual research was inconsistent, slow, and created no audit trail.",
@@ -831,7 +846,7 @@ function ProjectItem({
 }
 
 const INDUSTRIES: { slug: string; labelKey: string; titles: string[] }[] = [
-  { slug: "finance", labelKey: "projects.finance", titles: ["ERP & Workflow System", "Internal Strategy Advisor", "AI Threat Monitoring & Incident Response", "AI Email Security & Phishing Defence", "SFG ERC & IEEPA Lead Intelligence Tracker", "Insurance Prospect Scraper", "Client Onboarding Autopilot", "Tax Refund Lead Intelligence"] },
+  { slug: "finance", labelKey: "projects.finance", titles: ["ERP & Workflow System", "Internal Strategy Advisor", "AI Threat Monitoring & Incident Response", "AI Email Security & Phishing Defence", "ERC & IEEPA Lead Intelligence Tracker", "Insurance Prospect Scraper", "Client Onboarding Autopilot", "Tax Refund Lead Intelligence"] },
   { slug: "healthcare", labelKey: "projects.healthcare", titles: ["Orthodontic Patient Lead System", "Dreas Healthcare Patient Lead Tracker", "After-Hours Call Handling", "Veterinary Clinic Phone Agent", "AI-Powered Compliance & Data Governance", "Verified Knowledge Base"] },
   { slug: "legal", labelKey: "projects.legal", titles: ["Claude Projects for Legal Team", "Law Firm Intake & Appointment Agent", "AI Insider Threat Detection & Access Control", "Injury Law & IEEPA Tariff Prospect Engine"] },
   { slug: "real-estate", labelKey: "projects.realEstate", titles: ["Lead-to-Close Automation", "Real Estate Founder AI Assistant"] },
@@ -959,7 +974,7 @@ export default function PastProjects() {
               <FadeIn>
                 <div className="rounded-2xl border border-gray-200 bg-white divide-y divide-gray-100 overflow-hidden">
                   {[...withPhotos, ...textOnly].map((project) => (
-                    <ProjectItem key={project.title} project={project} onOpenImage={openImage} />
+                    <ProjectItem key={`${project.company ?? ""}|${project.title}`} project={project} onOpenImage={openImage} />
                   ))}
                 </div>
               </FadeIn>
