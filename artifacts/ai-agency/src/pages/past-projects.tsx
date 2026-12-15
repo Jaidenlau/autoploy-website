@@ -668,11 +668,9 @@ function Lightbox({ project, start, onClose }: { project: Project; start: number
 
 function ProjectItem({
   project,
-  eager,
   onOpenImage,
 }: {
   project: Project;
-  eager: boolean;
   onOpenImage: (project: Project, index: number) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -681,17 +679,16 @@ function ProjectItem({
   const images = photos ? project.images! : [];
   const tileWidth =
     images.length === 1 ? "sm:w-[560px]" : images.length === 2 ? "sm:w-[calc(50%-6px)]" : "sm:w-[calc(33.333%-8px)]";
-  const featured = photos || !!project.enterprise;
-  const pad = featured ? "px-5 sm:px-6" : "px-1 sm:px-2";
-  const hasDetails = !!(project.challenge || project.solution);
+  const hasText = !!(project.challenge || project.solution);
+  const hasDetails = photos || hasText;
 
   return (
-    <article className={featured ? "card-elevated overflow-hidden" : ""}>
+    <article className={open ? "bg-gray-50/70" : ""}>
       <button
         type="button"
         onClick={() => hasDetails && setOpen((o) => !o)}
         aria-expanded={hasDetails ? open : undefined}
-        className={`group w-full text-left flex items-center gap-3 py-4 ${pad} ${hasDetails ? "" : "cursor-default"}`}
+        className={`group w-full text-left flex items-center gap-3 px-4 sm:px-5 py-3.5 transition-colors ${hasDetails ? "hover:bg-gray-50" : "cursor-default"}`}
       >
         <span className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
           {(project.company || photos) && (
@@ -726,29 +723,29 @@ function ProjectItem({
         )}
       </button>
 
-      {photos && (
-        <div className={`flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-5 sm:scroll-px-6 pb-5 ${pad}`}>
-          {images.map((img, i) => (
-            <button
-              key={img}
-              type="button"
-              onClick={() => onOpenImage(project, i)}
-              aria-label={`Open ${project.title} screenshot ${i + 1}`}
-              className={`group/img relative shrink-0 snap-start w-[80%] ${tileWidth} aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 bg-gray-50`}
-            >
-              <img
-                src={thumbSrc(img)}
-                alt={`${project.title} screenshot ${i + 1}`}
-                loading={eager ? "eager" : "lazy"}
-                decoding="async"
-                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/img:scale-[1.03]"
-              />
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div hidden={!open} className={`${pad} pb-6 ${featured ? "pt-5 border-t border-gray-100" : ""}`}>
+      {hasDetails && (
+        <div hidden={!open} className="px-4 sm:px-5 pb-6 pt-1">
+          {photos && (
+            <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4">
+              {images.map((img, i) => (
+                <button
+                  key={img}
+                  type="button"
+                  onClick={() => onOpenImage(project, i)}
+                  aria-label={`Open ${project.title} screenshot ${i + 1}`}
+                  className={`group/img relative shrink-0 snap-start w-[80%] ${tileWidth} aspect-[16/10] rounded-xl overflow-hidden border border-gray-200 bg-white`}
+                >
+                  <img
+                    src={thumbSrc(img)}
+                    alt={`${project.title} screenshot ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/img:scale-[1.03]"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         <div className={`grid gap-6 ${project.challenge && project.solution ? "md:grid-cols-2" : ""}`}>
           {project.challenge && (
             <div>
@@ -827,7 +824,8 @@ function ProjectItem({
             </span>
           )}
         </div>
-      </div>
+        </div>
+      )}
     </article>
   );
 }
@@ -958,30 +956,13 @@ export default function PastProjects() {
                 <p className="text-gray-500">{t("projects.subtitle")}</p>
               </FadeIn>
             ) : (
-              <>
-                {withPhotos.length > 0 && (
-                  <div className="space-y-4">
-                    {withPhotos.map((project, index) => (
-                      <FadeIn key={project.title} delay={Math.min(index * 0.04, 0.2)}>
-                        <ProjectItem project={project} eager={index < 2} onOpenImage={openImage} />
-                      </FadeIn>
-                    ))}
-                  </div>
-                )}
-
-                {textOnly.length > 0 && (
-                  <div className={withPhotos.length > 0 ? "mt-14" : ""}>
-                    {withPhotos.length > 0 && (
-                      <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t("projects.moreProjects")}</h2>
-                    )}
-                    <div className="divide-y divide-gray-100 border-y border-gray-100">
-                      {textOnly.map((project) => (
-                        <ProjectItem key={project.title} project={project} eager={false} onOpenImage={openImage} />
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </>
+              <FadeIn>
+                <div className="rounded-2xl border border-gray-200 bg-white divide-y divide-gray-100 overflow-hidden">
+                  {[...withPhotos, ...textOnly].map((project) => (
+                    <ProjectItem key={project.title} project={project} onOpenImage={openImage} />
+                  ))}
+                </div>
+              </FadeIn>
             )}
 
               </div>
