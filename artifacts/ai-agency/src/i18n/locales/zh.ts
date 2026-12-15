@@ -140,6 +140,8 @@ const zh = {
     ctaLabel: "有类似的挑战？",
     ctaTitle: "来聊聊您的项目。",
     ctaButton: "预约免费咨询",
+    moreProjects: "更多项目",
+    details: "详情",
     imagesNotAuthLabel: "图片未授权",
   },
   services: {

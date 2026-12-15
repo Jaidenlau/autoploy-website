@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useSearch } from "wouter";
 import { PageTransition, FadeIn } from "@/components/ui/PageTransition";
-import { FolderOpen, ImageIcon, Lock, X, MessageSquareQuote, ChevronLeft, ChevronRight, Play, Globe, Instagram, Linkedin } from "lucide-react";
+import { FolderOpen, Lock, X, MessageSquareQuote, ChevronLeft, ChevronRight, ChevronDown, Play, Globe, Instagram, Linkedin } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
@@ -571,97 +571,210 @@ export const projects: Project[] = [
   },
 ];
 
-function ImageModal({ project, onClose }: { project: Project; onClose: () => void }) {
-  const [imgIndex, setImgIndex] = useState(0);
-  const { t } = useTranslation();
-  const hasImages = project.imagesAllowed && project.images && project.images.length > 0;
-  const imgCount = project.images?.length || 0;
+const BASE_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
+const imgName = (path: string) => path.split("/").pop()!.replace(/\.\w+$/, "");
+const thumbSrc = (path: string) => `${BASE_URL}/work/thumb/${imgName(path)}.webp`;
+const fullSrc = (path: string) => `${BASE_URL}/work/full/${imgName(path)}.webp`;
+const hasPhotos = (p: Project) => p.imagesAllowed && !!p.images && p.images.length > 0;
+
+function Lightbox({ project, start, onClose }: { project: Project; start: number; onClose: () => void }) {
+  const images = project.images ?? [];
+  const count = images.length;
+  const [index, setIndex] = useState(start);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") setIndex((v) => (v + 1) % count);
+      if (e.key === "ArrowLeft") setIndex((v) => (v - 1 + count) % count);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [count, onClose]);
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
       onClick={onClose}
     >
-      <motion.div
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.95, opacity: 0 }}
-        className={`bg-white rounded-2xl w-full relative ${hasImages ? "max-w-4xl" : "max-w-lg"} p-6 md:p-8`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button onClick={onClose} className="absolute top-4 right-4 z-10 p-1.5 text-gray-400 hover:text-gray-600 transition-colors">
-          <X className="w-5 h-5" />
-        </button>
-        <div className="text-center mb-4">
-          <h3 className="text-xl font-bold text-gray-900 mb-1">{project.title}</h3>
-          <p className="text-sm text-gray-500">{project.client}</p>
+      <button onClick={onClose} aria-label="Close" className="absolute top-4 right-4 p-2 text-white/70 hover:text-white transition-colors">
+        <X className="w-6 h-6" />
+      </button>
+      <div className="w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
+        <div className="relative">
+          <img
+            src={fullSrc(images[index])}
+            alt={`${project.title} screenshot ${index + 1}`}
+            className="w-full max-h-[80vh] object-contain rounded-xl bg-white"
+          />
+          {count > 1 && (
+            <>
+              <button
+                onClick={() => setIndex((v) => (v - 1 + count) % count)}
+                aria-label="Previous image"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5 text-gray-700" />
+              </button>
+              <button
+                onClick={() => setIndex((v) => (v + 1) % count)}
+                aria-label="Next image"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-lg flex items-center justify-center hover:bg-white transition-colors"
+              >
+                <ChevronRight className="w-5 h-5 text-gray-700" />
+              </button>
+            </>
+          )}
         </div>
-        {hasImages ? (
-          <div>
-            <div className="relative rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
+        <div className="mt-3 flex items-center justify-between gap-4 text-sm text-white/80">
+          <span className="font-medium truncate">{project.title}</span>
+          {count > 1 && <span className="shrink-0">{index + 1} / {count}</span>}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function ProjectItem({
+  project,
+  eager,
+  onOpenImage,
+}: {
+  project: Project;
+  eager: boolean;
+  onOpenImage: (project: Project, index: number) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
+  const photos = hasPhotos(project);
+  const images = photos ? project.images! : [];
+  const tileWidth =
+    images.length === 1 ? "sm:w-[560px]" : images.length === 2 ? "sm:w-[calc(50%-6px)]" : "sm:w-[calc(33.333%-8px)]";
+  const pad = photos ? "px-5 sm:px-6" : "px-1 sm:px-2";
+
+  return (
+    <article className={photos ? "card-elevated overflow-hidden" : ""}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className={`group w-full text-left flex items-center gap-3 py-4 ${pad}`}
+      >
+        <span className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+          <span className="font-bold text-gray-900 group-hover:text-primary transition-colors sm:shrink-0 sm:max-w-[60%] sm:truncate">
+            {project.title}
+          </span>
+          <span className="hidden sm:inline text-gray-300">·</span>
+          <span className="min-w-0 text-sm text-gray-500 truncate">{project.metric}</span>
+        </span>
+        <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+          {t("projects.details")}
+          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        </span>
+      </button>
+
+      {photos && (
+        <div className={`flex gap-3 overflow-x-auto snap-x snap-mandatory pb-5 ${pad}`}>
+          {images.map((img, i) => (
+            <button
+              key={img}
+              type="button"
+              onClick={() => onOpenImage(project, i)}
+              aria-label={`Open ${project.title} screenshot ${i + 1}`}
+              className={`group/img relative shrink-0 snap-start w-[80%] ${tileWidth} aspect-[16/10] rounded-xl overflow-hidden border border-gray-100 bg-gray-50`}
+            >
               <img
-                src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.images![imgIndex]}`}
-                alt={`${project.title} screenshot ${imgIndex + 1}`}
-                className="w-full h-auto max-h-[70vh] object-contain"
+                src={thumbSrc(img)}
+                alt={`${project.title} screenshot ${i + 1}`}
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/img:scale-[1.03]"
               />
-              {imgCount > 1 && (
-                <>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); setImgIndex((prev) => (prev - 1 + imgCount) % imgCount); }}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-lg flex items-center justify-center hover:bg-white transition-colors"
-                  >
-                    <ChevronLeft className="w-5 h-5 text-gray-700" />
-                  </button>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); setImgIndex((prev) => (prev + 1) % imgCount); }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow-lg flex items-center justify-center hover:bg-white transition-colors"
-                  >
-                    <ChevronRight className="w-5 h-5 text-gray-700" />
-                  </button>
-                </>
-              )}
-            </div>
-            {imgCount > 1 && (
-              <div className="flex justify-center gap-2 mt-4">
-                {project.images!.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setImgIndex(i)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${i === imgIndex ? "bg-gray-800 scale-110" : "bg-gray-300 hover:bg-gray-400"}`}
-                  />
-                ))}
-              </div>
-            )}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div hidden={!open} className={`${pad} pb-6 ${photos ? "pt-5 border-t border-gray-100" : ""}`}>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <div className="text-sm font-semibold text-gray-900 mb-1.5">{t("projects.challenge")}</div>
+            <p className="text-sm text-gray-500 leading-relaxed">{project.challenge}</p>
           </div>
-        ) : project.imagesAllowed ? (
-          <div className="text-center">
-            <div className="bg-gray-50 border border-dashed border-gray-200 rounded-xl p-10">
-              <p className="text-sm text-gray-400">{t("projects.imagesComingSoon")}</p>
-            </div>
+          <div>
+            <div className="text-sm font-semibold text-gray-900 mb-1.5">{t("projects.solution")}</div>
+            <p className="text-sm text-gray-500 leading-relaxed">{project.solution}</p>
           </div>
-        ) : (
-          <div className="space-y-4">
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-2 text-amber-600 bg-amber-50 rounded-full px-4 py-2 mx-auto w-fit mb-3">
-                <Lock className="w-4 h-4" />
-                <span className="text-sm font-medium">{t("projects.imagesNotAuthLabel")}</span>
-              </div>
-              <p className="text-gray-500 text-sm">{t("projects.imagesNotAuthMsg")}</p>
-            </div>
-            <div className="bg-gray-900 rounded-xl p-8 flex flex-col items-center justify-center gap-3 border border-gray-800">
-              <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center">
-                <Play className="w-6 h-6 text-white/60 ml-1" />
-              </div>
-              <p className="text-white/60 text-sm font-medium">{t("projects.videoComingSoon")}</p>
-              <p className="text-white/30 text-xs">{t("projects.videoComingDesc")}</p>
+        </div>
+        {project.testimonial && (
+          <div className="mt-5 flex gap-3">
+            <MessageSquareQuote className="w-5 h-5 text-gray-300 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-sm text-gray-600 italic leading-relaxed">"{project.testimonial.quote}"</p>
+              <p className="text-xs font-semibold text-gray-900 mt-2">{project.testimonial.name}</p>
             </div>
           </div>
         )}
-      </motion.div>
-    </motion.div>
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-gray-400 mr-1">
+            {project.client} · {project.timeAgo}
+          </span>
+          {project.videoUrl && (
+            <a
+              href={project.videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all"
+            >
+              <Play className="w-3.5 h-3.5" />
+              {t("projects.showVideo")}
+            </a>
+          )}
+          {project.websiteUrl && (
+            <a
+              href={project.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              Visit Website
+            </a>
+          )}
+          {project.instagramUrl && (
+            <a
+              href={project.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:opacity-90 transition-all"
+            >
+              <Instagram className="w-3.5 h-3.5" />
+              {project.instagramLabel ?? `@${project.instagramUrl.replace(/\/$/, "").split("/").pop()}`}
+            </a>
+          )}
+          {project.linkedinUrl && (
+            <a
+              href={project.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-[#0A66C2] text-white hover:opacity-90 transition-all"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+              {project.client}
+            </a>
+          )}
+          {!photos && !project.imagesAllowed && (
+            <span className="inline-flex items-center gap-1 text-xs text-gray-400">
+              <Lock className="w-3 h-3" />
+              {t("projects.imagesNotAuthLabel")}
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -669,7 +782,7 @@ export default function PastProjects() {
   const searchString = useSearch();
   const params = new URLSearchParams(searchString);
   const activeCategory = params.get("category") || "all";
-  const [modalProject, setModalProject] = useState<Project | null>(null);
+  const [lightbox, setLightbox] = useState<{ project: Project; index: number } | null>(null);
   const { t } = useTranslation();
 
   const filtered = (activeCategory === "all"
@@ -683,6 +796,9 @@ export default function PastProjects() {
     const bHasMedia = (b.imagesAllowed && b.images && b.images.length > 0) || b.videoUrl ? 1 : 0;
     return bHasMedia - aHasMedia;
   });
+  const withPhotos = filtered.filter(hasPhotos);
+  const textOnly = filtered.filter((p) => !hasPhotos(p));
+  const openImage = (project: Project, index: number) => setLightbox({ project, index });
 
   return (
     <PageTransition>
@@ -736,114 +852,30 @@ export default function PastProjects() {
                 <p className="text-gray-500">{t("projects.subtitle")}</p>
               </FadeIn>
             ) : (
-              <div className="space-y-5">
-                {filtered.map((project, index) => (
-                  <FadeIn key={index} delay={index * 0.04}>
-                    <div className="card-elevated overflow-hidden flex flex-col md:flex-row group">
-                      <div className="md:w-1/3 p-8 border-b md:border-b-0 md:border-r border-gray-100 flex flex-col justify-center bg-gradient-to-br from-gray-50 to-white">
-                        <div className="text-xl font-bold text-gray-900 mb-1">{project.title}</div>
-                        <div className="flex items-center gap-2 mb-6">
-                          <span className="text-sm text-gray-500">{project.client}</span>
-                          <span className="text-gray-300">·</span>
-                          <span className="text-xs font-medium text-gray-400">{project.timeAgo}</span>
-                        </div>
-                        <div className="text-xs font-medium text-gray-400 uppercase tracking-widest mb-1">{t("projects.impact")}</div>
-                        <div className="text-2xl font-bold text-gray-900 mb-4">{project.metric}</div>
-                        <div className="flex flex-wrap gap-1.5 mb-5">
-                          {project.tags.map(tag => (
-                            <span key={tag} className="text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 font-medium">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          {project.videoUrl ? (
-                            <a
-                              href={project.videoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-full transition-all w-fit bg-gray-100 text-gray-700 hover:bg-gray-200"
-                            >
-                              <Play className="w-4 h-4" />
-                              {t("projects.showVideo")}
-                            </a>
-                          ) : !project.hideImageButton ? (
-                            <button
-                              onClick={() => setModalProject(project)}
-                              className={`inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full transition-all w-fit ${
-                                project.imagesAllowed
-                                  ? "gradient-cta text-white shadow-lg shadow-primary/40 hover:shadow-primary/60 hover:opacity-95 hover:scale-[1.03] active:scale-[0.98]"
-                                  : "bg-gray-100 text-gray-400 cursor-default"
-                              }`}
-                            >
-                              {project.imagesAllowed ? (
-                                <ImageIcon className="w-4 h-4" />
-                              ) : (
-                                <Lock className="w-3.5 h-3.5" />
-                              )}
-                              {project.imagesAllowed ? t("projects.showImages") : t("projects.imagesNotAuth")}
-                            </button>
-                          ) : null}
-                          {project.websiteUrl && (
-                            <a
-                              href={project.websiteUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all w-fit"
-                            >
-                              <Globe className="w-4 h-4" />
-                              Visit Website
-                            </a>
-                          )}
-                          {project.instagramUrl && (
-                            <a
-                              href={project.instagramUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:opacity-90 transition-all w-fit"
-                            >
-                              <Instagram className="w-4 h-4" />
-                              {project.instagramLabel ?? `@${project.instagramUrl.replace(/\/$/, '').split('/').pop()}`}
-                            </a>
-                          )}
-                          {project.linkedinUrl && (
-                            <a
-                              href={project.linkedinUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2.5 rounded-full bg-[#0A66C2] text-white hover:opacity-90 transition-all w-fit"
-                            >
-                              <Linkedin className="w-4 h-4" />
-                              Bastien Le Coz
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                      <div className="md:w-2/3 p-8 relative">
-                        <div className="mb-6">
-                          <div className="text-sm font-semibold text-gray-900 mb-2">{t("projects.challenge")}</div>
-                          <p className="text-sm text-gray-500 leading-relaxed">{project.challenge}</p>
-                        </div>
-                        <div>
-                          <div className="text-sm font-semibold text-gray-900 mb-2">{t("projects.solution")}</div>
-                          <p className="text-sm text-gray-500 leading-relaxed">{project.solution}</p>
-                        </div>
-                        {project.testimonial && (
-                          <div className="mt-6 pt-6 border-t border-gray-100">
-                            <div className="flex gap-3">
-                              <MessageSquareQuote className="w-5 h-5 text-gray-300 shrink-0 mt-0.5" />
-                              <div>
-                                <p className="text-sm text-gray-600 italic leading-relaxed">"{project.testimonial.quote}"</p>
-                                <p className="text-xs font-semibold text-gray-900 mt-2">{project.testimonial.name}</p>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
+              <>
+                {withPhotos.length > 0 && (
+                  <div className="space-y-4">
+                    {withPhotos.map((project, index) => (
+                      <FadeIn key={project.title} delay={Math.min(index * 0.04, 0.2)}>
+                        <ProjectItem project={project} eager={index < 2} onOpenImage={openImage} />
+                      </FadeIn>
+                    ))}
+                  </div>
+                )}
+
+                {textOnly.length > 0 && (
+                  <div className={withPhotos.length > 0 ? "mt-14" : ""}>
+                    {withPhotos.length > 0 && (
+                      <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">{t("projects.moreProjects")}</h2>
+                    )}
+                    <div className="divide-y divide-gray-100 border-y border-gray-100">
+                      {textOnly.map((project) => (
+                        <ProjectItem key={project.title} project={project} eager={false} onOpenImage={openImage} />
+                      ))}
                     </div>
-                  </FadeIn>
-                ))}
-              </div>
+                  </div>
+                )}
+              </>
             )}
 
             <FadeIn delay={0.1} className="mt-16">
@@ -868,8 +900,8 @@ export default function PastProjects() {
       </div>
 
       <AnimatePresence>
-        {modalProject && (
-          <ImageModal project={modalProject} onClose={() => setModalProject(null)} />
+        {lightbox && (
+          <Lightbox project={lightbox.project} start={lightbox.index} onClose={() => setLightbox(null)} />
         )}
       </AnimatePresence>
     </PageTransition>

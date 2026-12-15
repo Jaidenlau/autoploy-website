@@ -143,6 +143,8 @@ const en = {
     ctaLabel: "Have a similar challenge?",
     ctaTitle: "Let's talk about your project.",
     ctaButton: "Book a FREE Strategy Call",
+    moreProjects: "More projects",
+    details: "Details",
     imagesNotAuthLabel: "Images not authorized",
   },
   services: {

@@ -48,7 +48,7 @@ const cofounders = [
   {
     name: "Jaiden Lau",
     role: "Co-Founder",
-    image: `${BASE}team-jaiden-v3.jpg`,
+    image: `${BASE}team-jaiden-v4.jpg`,
     bio: "Entrepreneur who has built multiple AI apps and SaaS products in the last four years.",
     links: [
       { icon: "linkedin", href: "https://www.linkedin.com/in/jaiden-lau-372546227/", label: "LinkedIn" },

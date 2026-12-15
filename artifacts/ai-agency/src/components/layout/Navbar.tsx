@@ -130,13 +130,6 @@ export function Navbar() {
                 </AnimatePresence>
               </div>
 
-              <Link
-                href="/services/geo"
-                className={`inline-flex items-center gap-1 text-[13px] font-medium transition-colors whitespace-nowrap ${location === '/services/geo' ? 'text-gray-900' : 'text-gray-500 hover:text-primary'}`}
-              >
-                GEO
-              </Link>
-
               <Link href="/pricing" className={`text-[13px] font-medium transition-colors hover:text-primary ${location === '/pricing' ? 'text-gray-900' : 'text-gray-500'}`}>
                 {t("nav.pricing")}
               </Link>
@@ -213,11 +206,6 @@ export function Navbar() {
                     {t("nav.enterprise")}
                   </Link>
                 </div>
-
-                <Link href="/services/geo" className="flex items-center gap-2 text-sm font-semibold text-primary">
-                  <span className="px-1.5 py-0.5 text-[9px] font-bold bg-primary text-white rounded uppercase tracking-wide">New</span>
-                  GEO — Get Recommended by AI
-                </Link>
 
                 <Link href="/pricing" className="text-sm font-medium text-gray-900">{t("nav.pricing")}</Link>
 
