@@ -350,20 +350,17 @@ export default function Home() {
                 },
               ]} />
             </FadeIn>
+            <div className="text-center mt-12">
+              <Link
+                href="/past-projects"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-gray-300 bg-white text-gray-800 font-semibold hover:border-primary/40 hover:text-primary transition-all"
+              >
+                {t("nav.seeOurWork")} <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </section>
 
-        {/* See Our Work */}
-        <section className="py-12 md:py-14 bg-white border-t border-gray-100">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <Link
-              href="/past-projects"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-gray-200 text-gray-800 font-semibold hover:border-primary/40 hover:text-primary transition-all"
-            >
-              {t("nav.seeOurWork")} <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
 
         <section className="py-16 md:py-24 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
