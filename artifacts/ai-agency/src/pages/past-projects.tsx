@@ -677,7 +677,7 @@ function ProjectItem({
       </button>
 
       {photos && (
-        <div className={`flex gap-3 overflow-x-auto snap-x snap-mandatory pb-5 ${pad}`}>
+        <div className={`flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-5 sm:scroll-px-6 pb-5 ${pad}`}>
           {images.map((img, i) => (
             <button
               key={img}
